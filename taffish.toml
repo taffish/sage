@@ -1,0 +1,50 @@
+[package]
+name = "sage"
+kind = "tool"
+version = "0.14.7"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/sage"
+
+[command]
+name = "taf-sage"
+
+[runtime]
+pipe = true
+command_mode = false
+
+[container]
+image = "ghcr.io/taffish/sage:0.14.7-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[meta]
+domain = "bio"
+categories = ["proteomics", "mass-spectrometry", "database-search", "quantification"]
+keywords = ["Sage", "proteomics", "mass spectrometry", "mzML", "MGF", "Bruker TDF", "peptide-spectrum match", "PSM", "FASTA", "label-free quantification", "TMT", "Parquet", "Percolator"]
+description = "Sage v0.14.7 proteomics database searching and quantification runtime for mzML, MGF, and Bruker TDF data, with TSV, Parquet, matched-fragment, and Percolator PIN outputs."
+
+[upstream]
+name = "Sage"
+type = "github"
+repo = "lazear/sage"
+homepage = "https://github.com/lazear/sage"
+manual = "https://sage-docs.vercel.app/docs"
+release_url = "https://github.com/lazear/sage/releases/tag/v0.14.7"
+downloads = "https://github.com/lazear/sage/releases/download/v0.14.7/sage-v0.14.7-x86_64-unknown-linux-musl.tar.gz, https://github.com/lazear/sage/releases/download/v0.14.7/sage-v0.14.7-aarch64-unknown-linux-musl.tar.gz, https://github.com/lazear/sage/archive/refs/tags/v0.14.7.tar.gz"
+version = "0.14.7"
+commit = "99407db6e3754b31a9b88b7316a0aee67293c93f"
+license = "MIT"
+citation = "Lazear M. Sage: An Open-Source Tool for Fast Proteomics Searching and Quantification at Scale. Journal of Proteome Research (2023)."
+doi = "10.1021/acs.jproteome.3c00486"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 600
+exist = ["sage", "sage-smoke", "sh", "awk", "dd", "grep", "gzip", "mktemp", "sha256sum"]
+test = ["sage-smoke identity /tmp/taf-sage-index-identity-$$", "sage-smoke interfaces /tmp/taf-sage-index-interfaces-$$", "sage-smoke mzml /tmp/taf-sage-index-mzml-$$", "sage-smoke mgf-case /tmp/taf-sage-index-mgf-$$", "sage-smoke gzip /tmp/taf-sage-index-gzip-$$", "sage-smoke parquet /tmp/taf-sage-index-parquet-$$", "sage-smoke annotate /tmp/taf-sage-index-annotate-$$", "sage-smoke pin /tmp/taf-sage-index-pin-$$"]
