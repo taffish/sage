@@ -8,6 +8,10 @@ Sage matches mass spectra to peptides in a sequence database and reports match s
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Sage 0.14.7 provides `sage` for proteomics searches and quantification. The official binary still reports 0.14.6. Pass the JSON configuration directly after the launcher. Automatic command selection and run telemetry are disabled. Supply your own protein database and spectra.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
