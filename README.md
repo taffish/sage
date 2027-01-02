@@ -8,7 +8,7 @@ Sage is developed by the [Sage project](https://github.com/lazear/sage). [TAFFIS
 
 **TAFFISH Tool** · `sage` · `0.14.7-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/sage/0.14.7-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/sage/0.14.7-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/sage) and [GHCR](https://github.com/taffish/sage/pkgs/container/sage).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
